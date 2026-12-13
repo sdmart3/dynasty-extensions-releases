@@ -1,21 +1,36 @@
 # Changelog
 
+## 0.7.0
+Read first:
+- **You must import the new mod file.** `Dynasty-Extensions-0.7.0.fbmod` carries the new screens (the popup on the dynasty hub). Copying the Plugins folder alone does not give you the popup: the old mod file does not have it. Remove the old Dynasty Extensions mod from the Mod Manager, then import the new file.
+- **0.7.0 is for the 2026-12-10 game update only.** 0.6.6 does not work on that update at all. 0.7.0 does not include a mod file for any older update: if your game is on an older one, stay on Dynasty Extensions 0.6.6 (https://github.com/sdmart3/dynasty-extensions-releases/releases/tag/v0.6.6).
+New:
+- **The 2026-12-10 title update.** 0.6.6 does not work on it: `wsdata.dll` and `demerge.dll` refuse to set themselves up, `anygame.dll` sets up 12 of its 17 places, and the Mod Manager refuses the 0.6.6 mod file. All three DLLs are rebuilt for the new game and the mod file is repointed at it.
+- The "Mods loaded" popup: when the dynasty hub opens, the game's own popup lists the DLL mods that registered themselves with Dynasty Extensions (`<name> <version>`, one per line, up to 12); A closes it. Nothing shows when no DLL registered or Dynasty Extensions is Off.
+- For DLL authors: `for-dll-authors\de_register.h` (one header, kernel32 only), a README and an example. One call writes one small file under `%LOCALAPPDATA%\DynastyExtensions\registered\`; no script file to ship.
+- New ini key `mods_popup` under `[Weekly Strategy]`: 1 = once per dynasty load (the default), 2 = once per game session, 0 = never. The names also go to `wsdata.log` and `wsdata-status.json`.
+Changed:
+- Dropped: the mod file for the 2026-10-29 game update is no longer in the download. 0.7.0 supports the 2026-12-10 update only.
+- Wording: "the Preseason" and "Week 0" are two stages; the spring weeks are added on the Advance out of the Preseason, before Week 0 (README, INSTALL, the ini, the plugin README).
+Unchanged, in what they do: the runtime merge, Spring Game, the spring game kits, Spring Practice, Weekly Strategy, practice drills and Press Box, with the same supported setups.
+Files: a new mod file `Dynasty-Extensions-0.7.0.fbmod` (the career pod with one more hub wrapper; the Weekly Strategy screens as before; its version in the Mod Manager is now 0.7.0, where 0.6.5 and 0.6.6 showed 0.6.4), `wsdata.dll` (0.7.0-tu1210), `demerge.dll` (0.4.6-tu1210), `anygame.dll`, `de-expr.pack`, `dynasty-extensions.ini` and the plugin's `README.txt`. `DynastyExtensionsPlugin.dll` is 0.6.6's.
+
 ## 0.6.6
 Fixed:
 - Works with Playoff Customizer 1.3.1 and Dynasty Customizer 1.1.1. With either of them, 0.6.5 turned Dynasty Extensions Off. Their calendar has a second 'Season Year End' stretch (for long post-seasons) and the runtime merge expected one. It now adds its calendar change after every such stretch; both merge and read ON. A calendar with one stretch is merged exactly as in 0.6.5.
-Unchanged: the mod file is 0.6.4's `Dynasty-Extensions-0.6.4.fbmod` (you don't import it again); loading right after the game starts, Instant Replay while you watch a CPU game, Spring Game, the spring game kits, Spring Practice, Weekly Strategy, practice drills and Press Box work as in 0.6.5, with the same supported setups. Your ini is kept.
+Unchanged: the mod file (it was the same as 0.6.4's, nothing to import); loading right after the game starts, Instant Replay while you watch a CPU game, Spring Game, the spring game kits, Spring Practice, Weekly Strategy, practice drills and Press Box work as in 0.6.5, with the same supported setups. Your ini is kept.
 Files: `demerge.dll` and the plugin's `README.txt`. The plugin, the ini, the mod files, `wsdata.dll`, `anygame.dll` and `de-expr.pack` are 0.6.5's.
 
 ## 0.6.5
 Changed:
 - Loads sooner after the game starts, so Dynasty Extensions finds room for its hooks next to the game's code. An existing `settle_sec = 30` is now read as 0; set another number to keep a wait.
-Unchanged: the mod file is 0.6.4's `Dynasty-Extensions-0.6.4.fbmod` (you don't import it again); the runtime merge, Instant Replay while you watch a CPU game, Spring Game, the spring game kits, Spring Practice, Weekly Strategy, practice drills and Press Box work as in 0.6.4, with the same supported setups.
+Unchanged: the mod file (it was the same as 0.6.4's, nothing to import); the runtime merge, Instant Replay while you watch a CPU game, Spring Game, the spring game kits, Spring Practice, Weekly Strategy, practice drills and Press Box work as in 0.6.4, with the same supported setups.
 Files: `DynastyExtensionsPlugin.dll`, its `README.txt` and `dynasty-extensions.ini` (`settle_sec = 0`). The mod files, `wsdata.dll`, `demerge.dll`, `anygame.dll` and `de-expr.pack` are 0.6.4's.
 
 ## 0.6.4
 New:
-- Works on the 2026-11-17 game update, and keeps working on the 2026-10-29 update. On the 2026-11-17 update 0.6.1 turns Weekly Strategy, the spring game, the spring game kits and the runtime merge off; 0.6.4 knows that game build.
-- A new mod file, `Dynasty-Extensions-0.6.4.fbmod`, for the 2026-11-17 update: the same screens as the 0.5.0 file, rebuilt for the update's game data. Remove `Dynasty-Extensions-0.5.0` from the Mod Manager and import it. A game still at the 2026-10-29 update keeps the 0.5.0 file (in the zip, in `For the 2026-10-29 game update`).
+- Works on the 2026-11-17 game update (and, with its own older mod file, the 2026-10-29 update; 0.7.0 supports 2026-12-10 only). On the 2026-11-17 update 0.6.1 turns Weekly Strategy, the spring game, the spring game kits and the runtime merge off; 0.6.4 knows that game build.
+- A new mod file for the 2026-11-17 update: the same screens as the file before it, rebuilt for the update's game data. Remove the old Dynasty Extensions mod from the Mod Manager and import it. A game still at the 2026-10-29 update kept the older file (0.6.6 and before; 0.7.0 has none).
 - The spring game kit fix of 0.6.3 (below), which was not released on its own. The kits work on the 2026-11-17 and 2026-10-29 updates.
 Unchanged: the runtime merge, Instant Replay while you watch a CPU game, Spring Game, Spring Practice, Weekly Strategy, practice drills and Press Box work as in 0.6.1, with the same supported setups. Your ini is kept.
 Files: a new mod file, `wsdata.dll`, `demerge.dll`, `anygame.dll`, `DynastyExtensionsPlugin.dll`, its `README.txt` and `dynasty-extensions.ini` (text only: which game updates). `de-expr.pack` is 0.6.1's.
@@ -112,7 +127,7 @@ New:
 - The drill grades show on the scorebug as they happen (the down-and-distance box), tested with the stock scorebug and CFB on CN (other scorebug mods show it if they use the game's down-and-distance text). Off with
   `spring_hud_grades = 0` in the ini.
 - Each extra week moves the season one week later, so with Spring Practice the national title game is in February.
-- Pick it while you are on Preseason Week 0. A change made once the extra weeks have started waits until next year. In a brand-new dynasty the rows are
+- Pick it while you are on the Preseason (the stage before Week 0). A change made once the extra weeks have started waits until next year. In a brand-new dynasty the rows are
   greyed out until the first Advance, so the first season can't use it.
 - Dynasty Midgame Save: you don't need it. If you already use it, update it to 0.2.4 so the two work together (Midgame Save then starts each drill game).
   With an older Midgame Save the drill game plays as a normal game (no situations, normal practice XP that week).
