@@ -4,11 +4,19 @@
 
 Three dynasty add-ons in one mod: Press Box, Weekly Strategy and Preseason Weeks (the spring game).
 
-**New in 0.6.6: it works with Playoff Customizer 1.3.1 and Dynasty Customizer 1.1.1.** With either of those, 0.6.5 turned Dynasty Extensions Off. Their calendar has a second 'Season Year End' stretch (for long post-seasons) that the runtime merge did not expect. It now handles every one, and both merge and read ON. Copy the new Plugins folder over the old one and keep your ini. The mod file is the same `Dynasty-Extensions-0.6.4.fbmod`, so you don't import it again (see "What's new in 0.6.6").
+**0.7.0 works on the 2026-12-10 title update. 0.6.6 does not.** On that update the Weekly Strategy DLL and the runtime merge refuse to set themselves up, Press Box sets up only 12 of its 17 places in the game, and the Mod Manager refuses the 0.6.6 mod file altogether, so none of the screens arrive. 0.7.0 rebuilds all three DLLs for the new game and repoints the mod file at it. If your game is on an older update, stay on 0.6.6 (https://github.com/sdmart3/dynasty-extensions-releases/releases/tag/v0.6.6).
 
-**0.6.5: loads sooner after the game starts.** The plugin now loads Dynasty Extensions about 10 seconds after the game starts instead of about 40, so it finds room for its hooks next to the game's code. Copy the new Plugins folder and keep your ini: an existing `settle_sec = 30` is now read as 0; set another number to keep a wait. The mod file is the same `Dynasty-Extensions-0.6.4.fbmod`: if you have it, you don't import it again (see "What came in 0.6.5").
+**0.7.0 also adds a "Mods loaded" popup.** When the dynasty hub opens, Dynasty Extensions shows the game's own popup listing the DLL mods that told it they loaded (one line each, `<name> <version>`; press A to close it). Only DLLs whose authors added the one-line registration show up (the `for-dll-authors` folder has the header and a short how-to); with none registered there is no popup. Setting `mods_popup` in the ini: 1 = once each time you load a dynasty (the default), 2 = once per game session, 0 = never. The mod file is now `Dynasty-Extensions-0.7.0.fbmod`, and the Mod Manager shows 0.7.0 for it (the 0.6.5 and 0.6.6 downloads shipped a file that still said 0.6.4). Everything else is 0.6.6 (see "What's new in 0.7.0").
 
-**0.6.4: works on the 2026-11-17 game update.** That update switched off Weekly Strategy, the spring game, the spring game kits and the runtime merge of 0.6.1, and the old mod file no longer fits it. 0.6.4 works on the 2026-11-17 update and keeps working on the 2026-10-29 update. It also brings the spring game kits that work (your second string in your school's white kit, your starters in its dark kit). **Import the new mod file** `Dynasty-Extensions-0.6.4.fbmod` and copy the new Plugins folder (see "What came in 0.6.4").
+**You must import the new mod file.** `Dynasty-Extensions-0.7.0.fbmod` carries the new screens (the popup on the dynasty hub). Copying the Plugins folder alone does not give you the popup: the old mod file does not have it. Remove the old Dynasty Extensions mod from the Mod Manager, then import the new file.
+
+**0.7.0 is for the 2026-12-10 game update only.** It does not include a mod file for any older update, so it does not support an older game build. If your game is on an older update, do not install 0.7.0: stay on Dynasty Extensions 0.6.6 (https://github.com/sdmart3/dynasty-extensions-releases/releases/tag/v0.6.6).
+
+**0.6.6: it works with Playoff Customizer 1.3.1 and Dynasty Customizer 1.1.1.** With either of those, 0.6.5 turned Dynasty Extensions Off. Their calendar has a second 'Season Year End' stretch (for long post-seasons) that the runtime merge did not expect. It now handles every one, and both merge and read ON. Copy the new Plugins folder over the old one and keep your ini. The mod file did not change in 0.6.6, so there was nothing to import (see "What came in 0.6.6").
+
+**0.6.5: loads sooner after the game starts.** The plugin now loads Dynasty Extensions about 10 seconds after the game starts instead of about 40, so it finds room for its hooks next to the game's code. Copy the new Plugins folder and keep your ini: an existing `settle_sec = 30` is now read as 0; set another number to keep a wait. The mod file did not change in 0.6.5, so there was nothing to import (see "What came in 0.6.5").
+
+**0.6.4: works on the 2026-11-17 game update.** That update switched off Weekly Strategy, the spring game, the spring game kits and the runtime merge of 0.6.1, and the old mod file no longer fit it. 0.6.4 brought the spring game kits that work (your second string in your school's white kit, your starters in its dark kit) and a new mod file for that update (see "What came in 0.6.4").
 
 **0.6.0: it keeps working when the other mods update.** Dynasty Extensions now fits itself to the dynasty files of Playoff Customizer, Dynasty Customizer and the AIO dynasty mod while the game runs, instead of waiting for a Dynasty Extensions update for each new version. If a version is too different, it turns itself Off safely and says why (see "Is it on?"). Nothing to relearn: same mod file, and updating is just replacing the Plugins folder.
 
@@ -21,7 +29,7 @@ Three dynasty add-ons in one mod: Press Box, Weekly Strategy and Preseason Weeks
 Extract the zip first. You import the `.fbmod` in the Mod Manager, not the zip. Back up your dynasty save before you try it.
 
 1. Close the game and the Mod Manager. Copy the `Plugins` folder from `Manual install` into your Mod Manager folder (next to `MMCModManager.exe`). **The plugin is required**: without it nothing of Dynasty Extensions runs.
-2. Open the Mod Manager, import `Dynasty-Extensions-0.6.4.fbmod` and turn it on. Put it anywhere in the list. (Game still at the 2026-10-29 update? Import `For the 2026-10-29 game update\Dynasty-Extensions-0.5.0.fbmod` instead.)
+2. Open the Mod Manager, remove the old Dynasty Extensions mod if you have one, import `Dynasty-Extensions-0.7.0.fbmod` (it shows up as Dynasty Extensions, version 0.7.0) and turn it on. Put it anywhere in the list. (This is for the 2026-12-10 game update only.)
 3. Launch the game from the Mod Manager and load your dynasty. About 10 seconds after the game starts the plugin's helper is in. (The Mod Manager loads plugins only when it starts. If it was already open when you copied the `Plugins` folder, close it and start it again first.)
 
 Then open `Plugins\DynastyExtensions\dynasty-extensions-merge.txt`: its first line says `Dynasty Extensions is ON`. If it says `ready`, go back to the main menu and load the dynasty again. If it says `OFF this session because ...`, see "Is it on?" below.
@@ -30,9 +38,9 @@ Updating from 0.4.0 or older: see INSTALL.md. **Remove any "Dynasty Extensions x
 
 ## Which mods work with it
 
-No patch for any of them. "In game" means it was run in a dynasty and checked. "Off" means Dynasty Extensions turns itself off safely and says so. The checks below were made on the 2026-10-29 game update. On the 2026-11-17 update (checked with the game files Steam installed on 2026-11-18): the game alone, Call Sheet 0.15.2, the AIO dynasty mod 1.5.0, DRI+ 3.0's November 17 release, Playoff Customizer 1.3.1 and Dynasty Customizer 1.1.1, in game; the other mods need their own versions for that update from their authors.
+No patch for any of them. "In game" means it was run in a dynasty and checked. "Off" means Dynasty Extensions turns itself off safely and says so. 0.7.0 supports the 2026-12-10 update only: the checks under "On the 2026-10-29 update" were made on that older build with earlier versions, and are kept here as history. On the 2026-11-17 update (checked with the game files Steam installed on 2026-11-18): the game alone, Call Sheet 0.15.2, the AIO dynasty mod 1.5.0, DRI+ 3.0's November 17 release, Playoff Customizer 1.3.1 and Dynasty Customizer 1.1.1, in game; the other mods need their own versions for that update from their authors.
 
-| You also use (2026-11-17 update) | Result | Checked |
+| You also use (2026-12-10 update) | Result | Checked |
 |---|---|---|
 | Nothing (the game alone) | works | in game (one Advance) |
 | AIO dynasty mod 1.5.0 | works (in a dynasty you already had) | in game (preseason, one Advance) |
@@ -40,7 +48,9 @@ No patch for any of them. "In game" means it was run in a dynasty and checked. "
 | Dynasty Customizer 1.1.1 | works | in game (one Advance, 2026-11-20) |
 | DRI+ 3.0, November 17 release | works | in game (week 0 into week 1). DRI+'s November 17 release itself does not start on the game files Steam installed on 2026-11-18 until DRI+ is updated for them; that is DRI+'s own check of the game file, not Dynasty Extensions. |
 
-On the 2026-10-29 update:
+What was run in game on the 2026-12-10 update, on 2026-12-13: this release, with the game alone, in a dynasty. All three DLLs loaded, Press Box set up all 17 of its places, the merge reported it was on, the Weekly Strategy screen showed live opponent data with no faults, and the "Mods loaded" popup opened over the dynasty hub listing a registered DLL. Updating over an older install was checked as well: the ini you already have is kept, and `mods_popup` reads as its default when the line is missing. The rows above were checked on earlier updates with the release named in each; what the runtime merge does has not changed since.
+
+On the 2026-10-29 update (not supported by 0.7.0; checked with earlier versions):
 
 | You also use | Result | Checked |
 |---|---|---|
@@ -75,7 +85,7 @@ Dynasty Extensions has Press Box in it, and it needs no patch files. Install Dyn
     of five graded situations, then the normal spring game. The grades raise or lower the next week's practice XP. See "Spring Practice" below.
   - **Spring game kits** (working since 0.6.3). In the spring game your second string (the stand-in team, at home) wears your school's white kit and your
     starters wear its dark kit, so it looks like an intrasquad scrimmage. The scorebug still shows the stand-in's name and logo (for example DUKES). Every
-    other game is unchanged. The 2026-11-17 and 2026-10-29 title updates; on the 2026-10-13 update the kits stay stock. To turn it off, set `spring_kits = 0` in the
+    other game is unchanged. The 2026-12-10 title update. To turn it off, set `spring_kits = 0` in the
     `[Weekly Strategy]` part of `Plugins\DynastyExtensions\dynasty-extensions.ini`.
 ## Turning things on and off
 
@@ -96,8 +106,8 @@ Spring Game choices:
 - **Spring Practice** (beta): four extra weeks on the calendar, three practice weeks with a drill game each and then the spring game (below).
 
 - In a brand-new dynasty these rows are greyed out until your first Advance. Until then everything runs at its default (all on, Game + Practice).
-- Weekly Strategy and Press Box change right away. A new Spring Game choice counts from the Advance out of Preseason Week 0: pick it while you are on
-  Preseason Week 0. If you change it once the extra weeks have started, this spring finishes the way it started and your new choice starts next year.
+- Weekly Strategy and Press Box change right away. A new Spring Game choice counts from the Advance out of the Preseason (the stage your dynasty starts in
+  each year, before Week 0): pick it while you are on the Preseason. If you change it once the extra weeks have started, this spring finishes the way it started and your new choice starts next year.
 - Turning one off leaves the other two alone.
 
 More detail settings (watch pause, the controller screen, which Weekly Strategy panels fill in, the Call Sheet file, the scorebug text, the spring game kits) are in
@@ -146,7 +156,7 @@ Before you pick it, two things to know:
 - **Your real starters play the drill games, so they can get hurt.** Wear is healed after each week; an injury is a real injury (a hurt player also gets no
   practice XP while he is out).
 
-**Turning it on.** Open League Settings while you are on **Preseason Week 0** (the first week of the preseason, before the extra weeks) and set the Spring Game
+**Turning it on.** Open League Settings while you are on the **Preseason** (the stage before Week 0, before the extra weeks) and set the Spring Game
 row to **Spring Practice**. Then Advance as usual. A change made after that Advance waits until next year. In a brand-new dynasty the row is greyed out
 until your first Advance, so your first season uses the default (Game + Practice); pick Spring Practice for year 2.
 
@@ -203,33 +213,44 @@ Good to know:
 
 Extract the zip first. You import the `.fbmod` in the Mod Manager, not the zip.
 
-- `Dynasty-Extensions-0.6.4.fbmod`: the mod, for the 2026-11-17 game update (the same file as in 0.6.4: if you imported it for 0.6.4, you don't import it again). Import it in the Mod Manager (it replaces `Dynasty-Extensions-0.5.0`: remove that one from the list).
-- `For the 2026-10-29 game update\Dynasty-Extensions-0.5.0.fbmod`: the same mod for a game still at the 2026-10-29 update (the file of 0.5.0 to 0.6.1). Import only one of the two.
+- `Dynasty-Extensions-0.7.0.fbmod`: the mod, for the 2026-12-10 game update (the only game build 0.7.0 supports). Import it in the Mod Manager. **Importing it again is required if you had an earlier version:** remove the old Dynasty Extensions mod from the list first.
+- `for-dll-authors\`: for modders who make a DLL: `de_register.h`, a README and an example, so their DLL shows in the "Mods loaded" popup.
+- `Dynasty-Extensions-0.7.0.fbmod.sha256.txt`: the checksum of the mod file.
 - `Manual install\Plugins\`: the plugin (**required**; replace your old one). Copy the `Plugins` folder into your Mod Manager folder.
 - `INSTALL.md`: the steps, including updating and removing.
 - `CHANGELOG.md`: what changed in each version.
 
-There are no patch files in 0.6.6.
+There are no patch files in 0.7.0.
 
-## What's new in 0.6.6
+## What's new in 0.7.0
+
+- **Read first.** **You must import the new mod file.** `Dynasty-Extensions-0.7.0.fbmod` carries the new screens (the popup on the dynasty hub). Copying the Plugins folder alone does not give you the popup: the old mod file does not have it. Remove the old Dynasty Extensions mod from the Mod Manager, then import the new file. **0.7.0 is for the 2026-12-10 game update only.** It does not include a mod file for any older update, so it does not support an older game build. If your game is on an older update, do not install 0.7.0: stay on Dynasty Extensions 0.6.6 (https://github.com/sdmart3/dynasty-extensions-releases/releases/tag/v0.6.6).
+- **The mod file's version now matches the download.** It is `Dynasty-Extensions-0.7.0.fbmod` and the Mod Manager shows version 0.7.0. (0.6.5 and 0.6.6 shipped a mod file that still said 0.6.4, so the Mod Manager showed 0.6.4 for them.)
+- **The "Mods loaded" popup.** When the dynasty hub opens, one popup, **Mods loaded**, lists the DLL mods that registered themselves with Dynasty Extensions: `<name> <version>`, one per line, up to 12. Press A to close it. It needs Dynasty Extensions ON (the same gate as the League Settings rows); with nothing registered there is no popup.
+- **For DLL authors:** the `for-dll-authors` folder has `de_register.h` (one header, kernel32 only), a 10-line README and a 5-line example. One call, `de_register("Your Mod", "1.2.0")`, writes one small file under `%LOCALAPPDATA%\DynastyExtensions\registered\`; Dynasty Extensions reads the folder from inside the game. No script file to ship, no file collisions.
+- **The setting:** `mods_popup` under `[Weekly Strategy]` in `dynasty-extensions.ini`: `1` = once each time you load a dynasty (the default), `2` = once per game session, `0` = never. An ini without the key behaves as `1`. The names are also written to `wsdata.log` and `wsdata-status.json`.
+- **Wording:** the docs now say "the Preseason" and "Week 0" as the two stages they are; the spring weeks are added on the Advance out of the Preseason, before Week 0.
+- **Updating:** close the Mod Manager and the game, copy the new `Plugins` folder over the old one (your ini is kept; add `mods_popup = 1` under `[Weekly Strategy]` if you want the line in it), then remove the old Dynasty Extensions mod from the Mod Manager and import `Dynasty-Extensions-0.7.0.fbmod` (required). The 2026-12-10 game update only. Changed files: the mod file, `wsdata.dll`, `dynasty-extensions.ini`, the plugin's `README.txt`. `DynastyExtensionsPlugin.dll`, `demerge.dll`, `anygame.dll` and `de-expr.pack` are 0.6.6's, byte for byte.
+
+## What came in 0.6.6
 
 - **Playoff Customizer 1.3.1 and Dynasty Customizer 1.1.1 now work.** With either of them in the Mod Manager, 0.6.5 turned Dynasty Extensions Off (the merge file listed refused fragments, code 7). Those versions put a second 'Season Year End' stretch in the calendar, for long post-seasons, and the runtime merge expected one. It now adds its calendar change after every such stretch. A calendar with only one (the game alone, and the versions in the table) is merged exactly as in 0.6.5.
-- **Updating from 0.6.5:** close the Mod Manager and the game and copy the new `Plugins` folder over the old one. Keep your ini. The mod file is the same `Dynasty-Extensions-0.6.4.fbmod`, so you don't import it again. Coming from 0.6.4 or older: see "What came in 0.6.5", "What came in 0.6.4" and INSTALL.md.
+- **Updating from 0.6.5:** close the Mod Manager and the game and copy the new `Plugins` folder over the old one. Keep your ini. The mod file did not change, so there was nothing to import. Coming from 0.6.4 or older: see "What came in 0.6.5", "What came in 0.6.4" and INSTALL.md.
 - Everything else is the same as 0.6.5, with the same supported setups. Changed files: `demerge.dll` and the plugin's `README.txt`. The plugin, the ini, the mod files, `wsdata.dll`, `anygame.dll` and `de-expr.pack` are 0.6.5's, byte for byte.
 
 ## What came in 0.6.5
 
 - **Loads sooner after the game starts.** The plugin used to wait 30 seconds after the game appeared before it loaded Dynasty Extensions. By then the game has often used up the room next to its own code that Dynasty Extensions needs for its hooks. Now it loads as soon as the game has started (about 10 seconds in), while that room is still free.
 - **Keep your ini.** Every ini from before 0.6.5 has `settle_sec = 30`, the old default. It is now read as 0, and `plugin.log` says so. To keep a wait, set another number, for example `settle_sec = 31`.
-- **Updating from 0.6.4:** close the Mod Manager and the game and copy the new `Plugins` folder over the old one. The mod file is the same `Dynasty-Extensions-0.6.4.fbmod`, so you don't import it again. Coming from 0.6.1 or older: see "What came in 0.6.4" and INSTALL.md.
+- **Updating from 0.6.4:** close the Mod Manager and the game and copy the new `Plugins` folder over the old one. The mod file did not change, so there was nothing to import. Coming from 0.6.1 or older: see "What came in 0.6.4" and INSTALL.md.
 - Everything else is the same as 0.6.4, with the same supported setups. Changed files: the plugin, its `README.txt` and the default `dynasty-extensions.ini`. The mod files, `wsdata.dll`, `demerge.dll`, `anygame.dll` and `de-expr.pack` are 0.6.4's.
 
 ## What came in 0.6.4
 
-- **Works on the 2026-11-17 game update.** The update moved the game code Dynasty Extensions works with. On it, 0.6.1 turns Weekly Strategy, the spring game, the spring game kits and the runtime merge off (safely: they do nothing, the game runs), and its mod file no longer fits the update's game data. 0.6.4 knows the new game build and still knows the 2026-10-29 one, so the same Plugins folder works on both.
-- **A new mod file: `Dynasty-Extensions-0.6.4.fbmod`.** The same screens as the 0.5.0 file, rebuilt for the 2026-11-17 update (one reference to the game's data changed in the update). Import it and remove `Dynasty-Extensions-0.5.0` from the Mod Manager list. If your game is still at the 2026-10-29 update, keep `Dynasty-Extensions-0.5.0.fbmod` (it is in the zip too, in `For the 2026-10-29 game update`).
+- **Works on the 2026-11-17 game update.** The update moved the game code Dynasty Extensions works with. On it, 0.6.1 turns Weekly Strategy, the spring game, the spring game kits and the runtime merge off (safely: they do nothing, the game runs), and its mod file no longer fits the update's game data. 0.6.4 knew the new game build and still knew the 2026-10-29 one. (0.7.0 supports the 2026-11-17 update only.)
+- **A new mod file.** The same screens as the file before it, rebuilt for the 2026-11-17 update (one reference to the game's data changed in the update). Import it and remove the old Dynasty Extensions mod from the Mod Manager list. A game still at the 2026-10-29 update kept using the older file that came with 0.6.6 and before; 0.7.0 has no file for that update.
 - **Spring game kits that work** (the 0.6.3 fix, which was not released on its own). In the spring game your second string (the stand-in, at home) wears your school's white kit and your starters its dark kit, on team select and on the field. The 0.6.1 kit swap did not work on the field. See "What came in 0.6.3".
-- **Updating from 0.6.1 (or 0.5.0, 0.5.1, 0.6.0):** close the Mod Manager and the game, copy the new `Plugins` folder over the old one and keep your ini (the plugin adds the two new kit lines for you). Start the Mod Manager, remove `Dynasty-Extensions-0.5.0` from the list, import `Dynasty-Extensions-0.6.4.fbmod` and turn it on. If you set `spring_kits = 0` yourself, change it back to `1` to get the kits.
+- **Updating from 0.6.1 (or 0.5.0, 0.5.1, 0.6.0):** close the Mod Manager and the game, copy the new `Plugins` folder over the old one and keep your ini (the plugin adds the two new kit lines for you). Start the Mod Manager, remove the old Dynasty Extensions mod from the list, import the new mod file and turn it on. If you set `spring_kits = 0` yourself, change it back to `1` to get the kits.
 - Everything else is the same as 0.6.1, with the same supported setups. Changed files: the mod file, `wsdata.dll`, `demerge.dll`, `anygame.dll`, the plugin, its `README.txt` and the default `dynasty-extensions.ini`. `de-expr.pack` is the same file (the game's own dynasty logic did not change in the update).
 
 ## What came in 0.6.3 (not released on its own; part of 0.6.4)
@@ -249,7 +270,7 @@ There are no patch files in 0.6.6.
 ## What came in 0.6.0
 
 - **Dynasty Extensions fits other dynasty mods while the game runs, with no per-version data.** In 0.5.0 and 0.5.1 it carried a ready-made fit for each known version of Playoff Customizer, Dynasty Customizer and the AIO dynasty mod. Now it works out the fit from the files the game loaded, so a new version of those mods does not need a new Dynasty Extensions first. If it can't fit a file safely it turns itself Off for that session (safe, the merge file says why).
-- **Same mod file, same settings.** `Dynasty-Extensions-0.5.0.fbmod` is unchanged, so you don't import it again. Only the files in the Plugins folder changed (the helper `demerge.dll` and its data file `de-expr.pack`).
+- **Same mod file, same settings.** The mod file is unchanged, so you don't import it again. Only the files in the Plugins folder changed (the helper `demerge.dll` and its data file `de-expr.pack`).
 - **Checked in game** on the game alone, DRI+ 3.0, Playoff Customizer 1.3.0, Dynasty Customizer 1.1.0, the AIO dynasty mod 1.4.1, and ZEO 1.0.1 + Playoff Customizer 1.3.0 + DRI 3.0.
 - **Updating from 0.5.0 or 0.5.1:** copy the new `Plugins` folder over the old one. Keep your ini.
 - Everything else is the same as 0.5.1 (Instant Replay while you watch a CPU game, and the separate Press Box mod being retired).
@@ -258,7 +279,7 @@ There are no patch files in 0.6.6.
 
 - **Instant Replay while you watch a CPU game.** Leave the controller in the middle, press Start after the whistle or before the snap, and the pause menu offers Instant Replay. B goes back to the pause menu and Resume keeps watching. During a play there is no Instant Replay, the same as the game's own rule. Your own games are not changed. It is on by default; `watch_replay` in `[Press Box]` (1 = on, 0 = off) turns it off. An older ini gets the setting from the plugin.
 - **The separate Press Box mod is retired.** Dynasty Extensions has everything it had. See INSTALL.md, "Coming from the separate Press Box mod".
-- **Updating from 0.5.0:** copy the new `Plugins` folder over the old one. The mod file is the same, so you don't import it again.
+- **Updating from 0.5.0:** copy the new `Plugins` folder over the old one. The mod file was the same, so there was nothing to import.
 - Everything else is the same as 0.5.0.
 
 ## What came in 0.5.0
@@ -311,4 +332,4 @@ Update to 0.2.3 or later and Advance once; after that it is safe to remove. If a
 
 ## Checksums (sha256)
 
-The zip's checksum is on the release page (`Dynasty-Extensions-0.6.6.sha256.txt`). The mod files inside the zip are listed in `Dynasty-Extensions-0.6.4.fbmod.sha256.txt` and `For the 2026-10-29 game update\Dynasty-Extensions-0.5.0.sha256.txt` in the zip too.
+The zip's checksum is on the release page (`Dynasty-Extensions-0.7.0.sha256.txt`). The mod file inside the zip is listed in `Dynasty-Extensions-0.7.0.fbmod.sha256.txt` in the zip too.
